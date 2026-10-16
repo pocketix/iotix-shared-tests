@@ -16,8 +16,7 @@ tests.
 ## Why this exists
 
 The two repos are independent implementations of the same VPL editor. Manual
-review found real behavioral divergences between them (see the root-level
-bug report). Writing two independently-authored test suites risks only
+review found real behavioral divergences between them. Writing two independently-authored test suites risks only
 proving "this repo does what its own author expects" — it can't catch a case
 where both repos *agree* on the wrong behavior, or drift apart over time.
 Sharing the fixtures and the assertion logic means both suites exercise
@@ -32,7 +31,7 @@ Sharing the fixtures and the assertion logic means both suites exercise
   params `reference` and `value`. Small and hand-auditable, unlike
   the full demo language.
 - `fixtures/language-missing-root.json` — same, minus the `"_"` entry. Used
-  to regression-test the root-statement crash bug (see main report, both
+  to regression-test the root-statement crash bug (both
   `Block.tsx`'s and `iotix-vp-block.component.html`'s "+" button skip the
   `?.` guard every other `language.statements[...]` lookup uses).
 - `fixtures/programs/*.json` — small program snippets: `empty`, `simple`
@@ -92,13 +91,12 @@ friction found along the way:
   consume it.
 - Both suites pin an explicit `viewportWidth`/`viewportHeight` — each editor
   has its own mobile-responsive show/hide behavior for the visual/text
-  panes, and the two default to *opposite* initial states (see main bug
-  report), which would otherwise make one platform's tests fail against the
+  panes, and the two default to *opposite* initial states, which would otherwise make one platform's tests fail against the
   small default CT viewport for reasons unrelated to what's being tested.
-- React's `IotixEditor` always mounts with a hardcoded, non-optional GDPR
-  consent modal on top of everything (see main bug report) — the mount
-  helper in `IotixEditor.cy.tsx` dismisses it before every test. Angular
-  has no equivalent.
+- React's `IotixEditor` shows an analytics consent modal only when
+  `settings.analytics.enabled` is set (off by default), so the mount helper
+  in `IotixEditor.cy.tsx` needs no dismissal step. Angular has no
+  equivalent.
 
 ## Adding a new shared scenario
 
@@ -136,8 +134,7 @@ E2E (`sharedE2EScenarios.js`), against each demo's real dev server:
   JSON.
 - Undoing via the menu reverts the last visual edit.
 
-Not yet covered (left for follow-up, see main bug report for the underlying
-bugs each of these would pin down): program hot-swap after mount,
+Not yet covered (left for follow-up): program hot-swap after mount,
 manual-sync save flow, expression dialog editing in true E2E (covered at
 the component-test level only), redo (undo's counterpart), text-editor JSON
 round-trip through a full save/reload cycle. Each demo's default program
