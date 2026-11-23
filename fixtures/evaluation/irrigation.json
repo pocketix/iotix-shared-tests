@@ -1,0 +1,219 @@
+{
+  "description": "A non-trivial program using every statement the interpreter supports: Fork with If / Else if / Else, a nested If, Switch with Case / Default, While, Write and device commands. Overflow: pump to the garden and open the valve unless it rained. Nearly empty: stop the pump and reset the watering counter. Otherwise: give the garden one watering pulse per run, using Write to end the While loop. Device 3 is a garden valve controller with a rain gauge and a cycle counter.",
+  "program": {
+    "block": [
+      {
+        "name": "fork",
+        "condition": "",
+        "block": [
+          {
+            "name": "if",
+            "condition": "1.percentage_full >= 90",
+            "block": [
+              {
+                "name": "2.1.setRelay1",
+                "params": [
+                  "close"
+                ]
+              },
+              {
+                "name": "switch",
+                "condition": "",
+                "block": [
+                  {
+                    "name": "case",
+                    "condition": "3.rain_mm > 5",
+                    "block": [
+                      {
+                        "name": "3.2.setValve",
+                        "params": [
+                          "closed"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "default",
+                    "condition": "",
+                    "block": [
+                      {
+                        "name": "3.2.setValve",
+                        "params": [
+                          "open"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "elseif",
+            "condition": "1.percentage_full < 15",
+            "block": [
+              {
+                "name": "if",
+                "condition": "2.relay1 === 'close'",
+                "block": [
+                  {
+                    "name": "2.1.setRelay1",
+                    "params": [
+                      "open"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "write",
+                "params": [
+                  "3.cycles",
+                  "0"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "else",
+            "condition": "",
+            "block": [
+              {
+                "name": "while",
+                "condition": "3.cycles < 3",
+                "block": [
+                  {
+                    "name": "3.2.setValve",
+                    "params": [
+                      "pulse"
+                    ]
+                  },
+                  {
+                    "name": "write",
+                    "params": [
+                      "3.cycles",
+                      "3"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "overflow after rain: pump out, keep the valve closed",
+      "values": {
+        "1.percentage_full": 95,
+        "2.relay1": "open",
+        "3.rain_mm": 8,
+        "3.cycles": 0
+      },
+      "commands": [
+        {
+          "name": "2.1.setRelay1",
+          "params": [
+            "close"
+          ]
+        },
+        {
+          "name": "3.2.setValve",
+          "params": [
+            "closed"
+          ]
+        }
+      ],
+      "writes": {}
+    },
+    {
+      "name": "overflow, dry: pump out to the garden",
+      "values": {
+        "1.percentage_full": 95,
+        "2.relay1": "open",
+        "3.rain_mm": 0,
+        "3.cycles": 0
+      },
+      "commands": [
+        {
+          "name": "2.1.setRelay1",
+          "params": [
+            "close"
+          ]
+        },
+        {
+          "name": "3.2.setValve",
+          "params": [
+            "open"
+          ]
+        }
+      ],
+      "writes": {}
+    },
+    {
+      "name": "nearly empty, pump on: stop it, reset the counter",
+      "values": {
+        "1.percentage_full": 10,
+        "2.relay1": "close",
+        "3.rain_mm": 0,
+        "3.cycles": 3
+      },
+      "commands": [
+        {
+          "name": "2.1.setRelay1",
+          "params": [
+            "open"
+          ]
+        }
+      ],
+      "writes": {
+        "3.cycles": "0"
+      }
+    },
+    {
+      "name": "nearly empty, pump off: only reset the counter",
+      "values": {
+        "1.percentage_full": 10,
+        "2.relay1": "open",
+        "3.rain_mm": 0,
+        "3.cycles": 3
+      },
+      "commands": [],
+      "writes": {
+        "3.cycles": "0"
+      }
+    },
+    {
+      "name": "normal level, not watered yet: one pulse, loop ended by the write",
+      "values": {
+        "1.percentage_full": 60,
+        "2.relay1": "open",
+        "3.rain_mm": 0,
+        "3.cycles": 0
+      },
+      "commands": [
+        {
+          "name": "3.2.setValve",
+          "params": [
+            "pulse"
+          ]
+        }
+      ],
+      "writes": {
+        "3.cycles": "3"
+      }
+    },
+    {
+      "name": "normal level, already watered: nothing",
+      "values": {
+        "1.percentage_full": 60,
+        "2.relay1": "open",
+        "3.rain_mm": 0,
+        "3.cycles": 3
+      },
+      "commands": [],
+      "writes": {}
+    }
+  ]
+}

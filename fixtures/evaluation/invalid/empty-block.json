@@ -1,0 +1,25 @@
+{
+  "description": "An If with an empty body",
+  "program": {
+    "block": [
+      {
+        "name": "if",
+        "condition": "1.percentage_full > 50",
+        "block": []
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "An If with an empty body",
+      "values": {
+        "1.percentage_full": 60,
+        "2.relay1": "open"
+      },
+      "error": {
+        "phase": "parse",
+        "message": "Empty block"
+      }
+    }
+  ]
+}

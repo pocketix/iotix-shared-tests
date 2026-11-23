@@ -1,0 +1,237 @@
+{
+  "variables": [
+    {
+      "id": "1.percentage_full",
+      "label": "1.percentage_full"
+    },
+    {
+      "id": "2.relay1",
+      "label": "2.relay1"
+    },
+    {
+      "id": "3.rain_mm",
+      "label": "3.rain_mm"
+    },
+    {
+      "id": "3.cycles",
+      "label": "3.cycles"
+    }
+  ],
+  "statements": {
+    "_": {
+      "name": "_",
+      "component": "compound",
+      "label": "_",
+      "icon": "pi-code",
+      "color": "black",
+      "levels": [
+        -1
+      ],
+      "backgroundColor": "#FFFFFF"
+    },
+    "fork": {
+      "name": "fork",
+      "component": "compound",
+      "label": "Fork",
+      "icon": "pi-sitemap",
+      "color": "white",
+      "backgroundColor": "#9F8C3E",
+      "avoidParents": [
+        "fork",
+        "switch"
+      ],
+      "extensions": {
+        "enableCondition": false
+      }
+    },
+    "if": {
+      "name": "if",
+      "component": "compound",
+      "label": "If",
+      "icon": "pi-question-circle",
+      "color": "white",
+      "backgroundColor": "#BFB27C",
+      "avoidParents": [
+        "switch"
+      ],
+      "extensions": {
+        "enableCondition": true
+      }
+    },
+    "elseif": {
+      "name": "elseif",
+      "component": "compound",
+      "label": "Else if",
+      "icon": "pi-question-circle",
+      "color": "white",
+      "backgroundColor": "#BFB27C",
+      "parents": [
+        "fork"
+      ],
+      "avoidParents": [
+        "switch"
+      ],
+      "avoidPositions": [
+        "first"
+      ],
+      "extensions": {
+        "enableCondition": true
+      }
+    },
+    "else": {
+      "name": "else",
+      "component": "compound",
+      "label": "Else",
+      "icon": "pi-question-circle",
+      "color": "white",
+      "backgroundColor": "#BFB27C",
+      "parents": [
+        "fork"
+      ],
+      "avoidParents": [
+        "switch"
+      ],
+      "positions": [
+        "last"
+      ],
+      "avoidPositions": [
+        "first"
+      ],
+      "extensions": {
+        "enableCondition": false
+      }
+    },
+    "switch": {
+      "name": "switch",
+      "component": "compound",
+      "label": "Switch",
+      "icon": "pi-list",
+      "color": "white",
+      "backgroundColor": "#8C7FB7",
+      "avoidParents": [
+        "fork",
+        "switch"
+      ],
+      "extensions": {
+        "enableCondition": false
+      }
+    },
+    "case": {
+      "name": "case",
+      "component": "compound",
+      "label": "Case",
+      "icon": "pi-angle-right",
+      "color": "white",
+      "backgroundColor": "#B3A9D6",
+      "parents": [
+        "switch"
+      ],
+      "extensions": {
+        "enableCondition": true
+      }
+    },
+    "default": {
+      "name": "default",
+      "component": "compound",
+      "label": "Default",
+      "icon": "pi-angle-double-right",
+      "color": "white",
+      "backgroundColor": "#B3A9D6",
+      "parents": [
+        "switch"
+      ],
+      "positions": [
+        "last"
+      ],
+      "avoidPositions": [
+        "first"
+      ],
+      "extensions": {
+        "enableCondition": false
+      }
+    },
+    "while": {
+      "name": "while",
+      "component": "compound",
+      "label": "While",
+      "icon": "pi-replay",
+      "color": "white",
+      "backgroundColor": "#7FA7B7",
+      "avoidParents": [
+        "fork",
+        "switch"
+      ],
+      "extensions": {
+        "enableCondition": true
+      }
+    },
+    "write": {
+      "name": "write",
+      "component": "cmd",
+      "label": "Write",
+      "icon": "pi-pencil",
+      "color": "white",
+      "backgroundColor": "#7FB77E",
+      "avoidParents": [
+        "fork",
+        "switch"
+      ],
+      "extensions": {
+        "params": {
+          "type": "structure",
+          "defs": [
+            {
+              "name": "reference",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "2.1.setRelay1": {
+      "name": "2.1.setRelay1",
+      "component": "cmd",
+      "label": "Pump controller: set relay 1",
+      "icon": "pi-bolt",
+      "color": "white",
+      "backgroundColor": "#99A8D7",
+      "avoidParents": [
+        "fork",
+        "switch"
+      ],
+      "extensions": {
+        "params": {
+          "type": "array",
+          "defs": "string"
+        }
+      }
+    },
+    "3.2.setValve": {
+      "name": "3.2.setValve",
+      "component": "cmd",
+      "label": "Garden valve: set",
+      "icon": "pi-bolt",
+      "color": "white",
+      "backgroundColor": "#99A8D7",
+      "avoidParents": [
+        "fork",
+        "switch"
+      ],
+      "extensions": {
+        "params": {
+          "type": "array",
+          "defs": "string"
+        }
+      }
+    }
+  },
+  "err": {
+    "icon": "pi-exclamation-triangle",
+    "color": "white",
+    "backgroundColor": "#FF0000"
+  }
+}

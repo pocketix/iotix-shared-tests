@@ -1,0 +1,32 @@
+{
+  "description": "A While whose condition never becomes false",
+  "program": {
+    "block": [
+      {
+        "name": "while",
+        "condition": "1.percentage_full > 0",
+        "block": [
+          {
+            "name": "2.1.setRelay1",
+            "params": [
+              "close"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "A While whose condition never becomes false",
+      "values": {
+        "1.percentage_full": 60,
+        "2.relay1": "open"
+      },
+      "error": {
+        "phase": "evaluate",
+        "message": "While loop exceeded 10000 iterations"
+      }
+    }
+  ]
+}

@@ -42,6 +42,23 @@ Sharing the fixtures and the assertion logic means both suites exercise
   trackBy bug precondition), `write` (a `write` statement — a `cmd` with
   `structure` params `[reference, value]`, the shape iotix-node evaluates
   as a parameter write).
+- `fixtures/evaluation/` — programs with their expected interpreter output,
+  shared with [iotix-node](https://github.com/pocketix/iotix-node), which
+  also vendors this repo as a submodule. Each file is
+  `{description, program, cases}`. `program` is in the form both editors
+  save it, after the host has replaced names with ids (`1.percentage_full`,
+  commands `deviceId.commandId.commandValue`). Each case gives the input
+  parameter `values` and either the expected `commands` and `writes`
+  (parameter changes) or the expected `error` (`phase` and a `message`
+  substring of iotix-node's `ProgramRunnerError`). iotix-node runs every
+  case; the editors load every program with `language.json` and must save
+  it back unchanged, so one file pins editor output to interpreter output.
+  `retention.json` is the paper's Listing 4, `irrigation.json` uses every
+  statement the interpreter supports, and `invalid/` holds one program per
+  rejection (malformed expression, unsupported syntax or function,
+  unresolved reference, malformed command or write, unknown statement, two
+  Else branches, empty block, non-numeric arithmetic, division by zero,
+  runaway While).
 - `scenarios/selectors.js` — CSS selectors for the shared `.accordion`
   statement shell. The base shell (`Statement.tsx` / `iotix-vp-statement`)
   uses **identical class names** on both platforms — verified by reading
