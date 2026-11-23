@@ -192,3 +192,38 @@ export function showsVisualPaneHidesTextPaneByDefault() {
   cy.get(".visual-editor").should("have.class", "mobile-open");
   cy.get(".text-editor").should("not.have.class", "mobile-open");
 }
+
+/** Number of statements in a block, nested ones included. */
+function countStatements(block) {
+  return block.reduce((count, statement) => count + 1 + (Array.isArray(statement.block) ? countStatements(statement.block) : 0), 0);
+}
+
+/**
+ * Round trip for the evaluation fixtures (fixtures/evaluation): the editor,
+ * mounted with `block` and fixtures/evaluation/language.json, both panes
+ * shown and settings.common.manualSync on, must render every statement and
+ * hand back exactly `block` - from its text pane, from "Save visual" and
+ * from "Save text". iotix-node runs the same fixtures and checks the
+ * commands they produce, so this pins editor output to interpreter output.
+ * Expects the repo to alias its onProgramChange spy as "@onProgramChange".
+ */
+export function roundTripsProgramUnchanged(sel, block) {
+  // Compared as JSON, the form a host stores or sends: iotix-react's emitted
+  // program carries `id: undefined` keys (its React-key ids, cleared), which
+  // serialization drops.
+  const lastSaved = () => cy.get("@onProgramChange")
+    .its("lastCall.args.0.block")
+    .then((saved) => JSON.parse(JSON.stringify(saved)));
+
+  cy.get(sel.accordion).should("have.length", countStatements(block));
+
+  cy.get(sel.programTextArea).invoke("val").should((value) => {
+    expect(JSON.parse(value)).to.deep.equal(block);
+  });
+
+  cy.get(sel.menuSaveVisualButton).click();
+  lastSaved().should("deep.equal", block);
+
+  cy.get(sel.menuSaveTextButton).click();
+  lastSaved().should("deep.equal", block);
+}

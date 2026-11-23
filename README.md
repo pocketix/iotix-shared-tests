@@ -53,7 +53,9 @@ Sharing the fixtures and the assertion logic means both suites exercise
   substring of iotix-node's `ProgramRunnerError`). iotix-node runs every
   case; the editors load every program with `language.json` and must save
   it back unchanged, so one file pins editor output to interpreter output.
-  `retention.json` is the paper's Listing 4, `irrigation.json` uses every
+  `index.js` (typed by `index.d.ts`) lists them for the editors' specs,
+  which cannot read a directory; iotix-node fails if a file is missing
+  there. `retention.json` is the paper's Listing 4, `irrigation.json` uses every
   statement the interpreter supports, and `invalid/` holds one program per
   rejection (malformed expression, unsupported syntax or function,
   unresolved reference, malformed command or write, unknown statement, two
@@ -142,6 +144,9 @@ Component Testing (`sharedScenarios.js`):
 - Editing a structure-type param propagates out through onProgramChange.
 - Mobile-responsive default: visual editor pane shown, text editor pane
   hidden.
+- Every evaluation fixture (`fixtures/evaluation/`) renders all its
+  statements and comes back unchanged from the text pane, "Save visual"
+  and "Save text" (`roundTripsProgramUnchanged`).
 
 E2E (`sharedE2EScenarios.js`), against each demo's real dev server:
 - Adding a statement via the visual editor produces the expected JSON in
