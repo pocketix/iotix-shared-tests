@@ -1,5 +1,6 @@
 {
   "description": "A non-trivial program using every statement the interpreter supports: Fork with If / Else if / Else, a nested If, Switch with Case / Default, While, Write and device commands. Overflow: pump to the garden and open the valve unless it rained. Nearly empty: stop the pump and reset the watering counter. Otherwise: give the garden one watering pulse per run, using Write to end the While loop. Devices 21 (Water Level) and 22 (LT22222) are those of retention.json; device 23 (Garden Valve) is a garden valve controller with a rain gauge and a cycle counter. All three are in the Retention Basin group of the iotix example backend, which has this program as Irrigation.",
+  "language": "language.json",
   "program": {
     "block": [
       {

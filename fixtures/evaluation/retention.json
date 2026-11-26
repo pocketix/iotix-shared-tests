@@ -1,5 +1,6 @@
 {
   "description": "Figure 4 of the IoTiX paper: the rainwater retention program. Pump on (relay 1 closed) while the tank is more than half full, off otherwise; a command is sent only when the relay is in the wrong state. Device 21 (Water Level) is the tank's level sensor, device 22 (LT22222) the controller whose relay 1 switches the pump: the devices of the Retention Basin group in the iotix example backend, whose demo shows them by these names.",
+  "language": "language.json",
   "program": {
     "block": [
       {

@@ -1,0 +1,33 @@
+{
+  "description": "A command for a device the language does not know",
+  "language": "language.json",
+  "program": {
+    "block": [
+      {
+        "name": "if",
+        "condition": "21.lvl_measurement_percentage_full > 50",
+        "block": [
+          {
+            "name": "99.1.setRelay1",
+            "params": [
+              "close"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "A command for a device the language does not know",
+      "values": {
+        "21.lvl_measurement_percentage_full": 72,
+        "22.relay1": "open"
+      },
+      "error": {
+        "phase": "validate",
+        "message": "block[0].block[0] \"99.1.setRelay1\": [unknown-device] device 99 is not known"
+      }
+    }
+  ]
+}

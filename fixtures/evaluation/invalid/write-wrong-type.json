@@ -1,0 +1,28 @@
+{
+  "description": "A Write of text to a numeric parameter",
+  "language": "language.json",
+  "program": {
+    "block": [
+      {
+        "name": "write",
+        "params": [
+          "23.cycles",
+          "abc"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "A Write of text to a numeric parameter",
+      "values": {
+        "21.lvl_measurement_percentage_full": 72,
+        "22.relay1": "open"
+      },
+      "error": {
+        "phase": "validate",
+        "message": "block[0].params[1] \"write\": [argument-type] parameter 23.cycles is a number, got \"abc\""
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "description": "A condition reads a parameter the device does not have",
+  "language": "language.json",
+  "program": {
+    "block": [
+      {
+        "name": "if",
+        "condition": "22.relay9 === 'open'",
+        "block": [
+          {
+            "name": "22.1.setRelay1",
+            "params": [
+              "close"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "A condition reads a parameter the device does not have",
+      "values": {
+        "21.lvl_measurement_percentage_full": 72,
+        "22.relay1": "open"
+      },
+      "error": {
+        "phase": "validate",
+        "message": "block[0].condition \"if\": [unknown-parameter] device 22 has no parameter \"relay9\""
+      }
+    }
+  ]
+}

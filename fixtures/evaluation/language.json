@@ -2,19 +2,23 @@
   "variables": [
     {
       "id": "21.lvl_measurement_percentage_full",
-      "label": "WaterLevel.lvl_measurement_percentage_full"
+      "label": "WaterLevel.lvl_measurement_percentage_full",
+      "type": "number"
     },
     {
       "id": "22.relay1",
-      "label": "LT22222.Relay 1"
+      "label": "LT22222.Relay 1",
+      "type": "string"
     },
     {
       "id": "23.rain_mm",
-      "label": "GardenValve.rain_mm"
+      "label": "GardenValve.rain_mm",
+      "type": "number"
     },
     {
       "id": "23.cycles",
-      "label": "GardenValve.cycles"
+      "label": "GardenValve.cycles",
+      "type": "number"
     }
   ],
   "statements": {
@@ -205,8 +209,13 @@
       ],
       "extensions": {
         "params": {
-          "type": "array",
-          "defs": "string"
+          "type": "structure",
+          "defs": [
+            {
+              "name": "state",
+              "type": "string"
+            }
+          ]
         }
       }
     },
@@ -223,8 +232,36 @@
       ],
       "extensions": {
         "params": {
-          "type": "array",
-          "defs": "string"
+          "type": "structure",
+          "defs": [
+            {
+              "name": "state",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "23.2.setDuration": {
+      "name": "23.2.setDuration",
+      "component": "cmd",
+      "label": "GardenValve.setDuration",
+      "icon": "pi-bolt",
+      "color": "white",
+      "backgroundColor": "#99A8D7",
+      "avoidParents": [
+        "fork",
+        "switch"
+      ],
+      "extensions": {
+        "params": {
+          "type": "structure",
+          "defs": [
+            {
+              "name": "seconds",
+              "type": "number"
+            }
+          ]
         }
       }
     }

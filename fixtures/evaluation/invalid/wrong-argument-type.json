@@ -1,0 +1,33 @@
+{
+  "description": "A command given text where its parameter is a number",
+  "language": "language.json",
+  "program": {
+    "block": [
+      {
+        "name": "if",
+        "condition": "21.lvl_measurement_percentage_full > 50",
+        "block": [
+          {
+            "name": "23.2.setDuration",
+            "params": [
+              "abc"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "A command given text where its parameter is a number",
+      "values": {
+        "21.lvl_measurement_percentage_full": 72,
+        "22.relay1": "open"
+      },
+      "error": {
+        "phase": "validate",
+        "message": "block[0].block[0].params[0] \"23.2.setDuration\": [argument-type] parameter \"seconds\" must be a number, got \"abc\""
+      }
+    }
+  ]
+}

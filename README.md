@@ -60,7 +60,18 @@ Sharing the fixtures and the assertion logic means both suites exercise
   rejection (malformed expression, unsupported syntax or function,
   unresolved reference, malformed command or write, unknown statement, two
   Else branches, empty block, non-numeric arithmetic, division by zero,
-  runaway While).
+  runaway While; and, from validation against the language, unknown command,
+  device or parameter, wrong arity, wrong argument or Write value type,
+  forbidden parent, forbidden position, a command with children, a missing
+  condition, and a command removed by a device update).
+  A fixture with a `language` field (a file in this folder) is validated
+  against that language before it runs, the way a host passes iotix-node
+  its current language; a case may name another one, as
+  `invalid/capability-removed.json` does with `language-after-update.json`
+  (`language.json` without device 22's command 1). Fixtures without one run
+  unvalidated. `language.json` types the device parameters (`type` on each
+  variable, which the editors ignore) and declares each command's
+  parameters as a `structure`, so the parameter count and types are checked.
 - `scenarios/selectors.js` — CSS selectors for the shared `.accordion`
   statement shell. The base shell (`Statement.tsx` / `iotix-vp-statement`)
   uses **identical class names** on both platforms — verified by reading
