@@ -1,20 +1,20 @@
 {
   "variables": [
     {
-      "id": "1.percentage_full",
-      "label": "1.percentage_full"
+      "id": "21.lvl_measurement_percentage_full",
+      "label": "WaterLevel.lvl_measurement_percentage_full"
     },
     {
-      "id": "2.relay1",
-      "label": "2.relay1"
+      "id": "22.relay1",
+      "label": "LT22222.Relay 1"
     },
     {
-      "id": "3.rain_mm",
-      "label": "3.rain_mm"
+      "id": "23.rain_mm",
+      "label": "GardenValve.rain_mm"
     },
     {
-      "id": "3.cycles",
-      "label": "3.cycles"
+      "id": "23.cycles",
+      "label": "GardenValve.cycles"
     }
   ],
   "statements": {
@@ -192,10 +192,10 @@
         }
       }
     },
-    "2.1.setRelay1": {
-      "name": "2.1.setRelay1",
+    "22.1.setRelay1": {
+      "name": "22.1.setRelay1",
       "component": "cmd",
-      "label": "Pump controller: set relay 1",
+      "label": "LT22222.setRelay1",
       "icon": "pi-bolt",
       "color": "white",
       "backgroundColor": "#99A8D7",
@@ -210,10 +210,10 @@
         }
       }
     },
-    "3.2.setValve": {
-      "name": "3.2.setValve",
+    "23.1.setValve": {
+      "name": "23.1.setValve",
       "component": "cmd",
-      "label": "Garden valve: set",
+      "label": "GardenValve.setValve",
       "icon": "pi-bolt",
       "color": "white",
       "backgroundColor": "#99A8D7",

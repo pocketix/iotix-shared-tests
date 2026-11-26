@@ -4,7 +4,7 @@
     "block": [
       {
         "name": "if",
-        "condition": "1.percentage_full > 50",
+        "condition": "21.lvl_measurement_percentage_full > 50",
         "block": []
       }
     ]
@@ -13,8 +13,8 @@
     {
       "name": "An If with an empty body",
       "values": {
-        "1.percentage_full": 60,
-        "2.relay1": "open"
+        "21.lvl_measurement_percentage_full": 60,
+        "22.relay1": "open"
       },
       "error": {
         "phase": "parse",

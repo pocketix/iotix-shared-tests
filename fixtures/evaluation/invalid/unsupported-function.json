@@ -4,10 +4,10 @@
     "block": [
       {
         "name": "if",
-        "condition": "alert(1.percentage_full)",
+        "condition": "alert(21.lvl_measurement_percentage_full)",
         "block": [
           {
-            "name": "2.1.setRelay1",
+            "name": "22.1.setRelay1",
             "params": [
               "close"
             ]
@@ -20,8 +20,8 @@
     {
       "name": "A condition calling a function outside the date functions",
       "values": {
-        "1.percentage_full": 60,
-        "2.relay1": "open"
+        "21.lvl_measurement_percentage_full": 60,
+        "22.relay1": "open"
       },
       "error": {
         "phase": "parse",

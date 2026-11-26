@@ -1,5 +1,5 @@
 {
-  "description": "Listing 4 of the IoTiX paper: the rainwater retention program. Pump on (relay 1 closed) while the tank is more than half full, off otherwise; a command is sent only when the relay is in the wrong state. Device 1 is the tank's level sensor, device 2 the controller whose relay 1 switches the pump.",
+  "description": "Figure 4 of the IoTiX paper: the rainwater retention program. Pump on (relay 1 closed) while the tank is more than half full, off otherwise; a command is sent only when the relay is in the wrong state. Device 21 (Water Level) is the tank's level sensor, device 22 (LT22222) the controller whose relay 1 switches the pump: the devices of the Retention Basin group in the iotix example backend, whose demo shows them by these names.",
   "program": {
     "block": [
       {
@@ -8,14 +8,14 @@
         "block": [
           {
             "name": "if",
-            "condition": "1.percentage_full > 50",
+            "condition": "21.lvl_measurement_percentage_full > 50",
             "block": [
               {
                 "name": "if",
-                "condition": "2.relay1 === 'open'",
+                "condition": "22.relay1 === 'open'",
                 "block": [
                   {
-                    "name": "2.1.setRelay1",
+                    "name": "22.1.setRelay1",
                     "params": [
                       "close"
                     ]
@@ -30,10 +30,10 @@
             "block": [
               {
                 "name": "if",
-                "condition": "2.relay1 === 'close'",
+                "condition": "22.relay1 === 'close'",
                 "block": [
                   {
-                    "name": "2.1.setRelay1",
+                    "name": "22.1.setRelay1",
                     "params": [
                       "open"
                     ]
@@ -50,12 +50,12 @@
     {
       "name": "tank above half, pump off: switch it on",
       "values": {
-        "1.percentage_full": 72,
-        "2.relay1": "open"
+        "21.lvl_measurement_percentage_full": 72,
+        "22.relay1": "open"
       },
       "commands": [
         {
-          "name": "2.1.setRelay1",
+          "name": "22.1.setRelay1",
           "params": [
             "close"
           ]
@@ -66,8 +66,8 @@
     {
       "name": "tank above half, pump already on: nothing",
       "values": {
-        "1.percentage_full": 72,
-        "2.relay1": "close"
+        "21.lvl_measurement_percentage_full": 72,
+        "22.relay1": "close"
       },
       "commands": [],
       "writes": {}
@@ -75,12 +75,12 @@
     {
       "name": "tank below half, pump on: switch it off",
       "values": {
-        "1.percentage_full": 30,
-        "2.relay1": "close"
+        "21.lvl_measurement_percentage_full": 30,
+        "22.relay1": "close"
       },
       "commands": [
         {
-          "name": "2.1.setRelay1",
+          "name": "22.1.setRelay1",
           "params": [
             "open"
           ]
@@ -91,8 +91,8 @@
     {
       "name": "tank below half, pump already off: nothing",
       "values": {
-        "1.percentage_full": 30,
-        "2.relay1": "open"
+        "21.lvl_measurement_percentage_full": 30,
+        "22.relay1": "open"
       },
       "commands": [],
       "writes": {}
@@ -100,12 +100,12 @@
     {
       "name": "exactly half is not above half",
       "values": {
-        "1.percentage_full": 50,
-        "2.relay1": "close"
+        "21.lvl_measurement_percentage_full": 50,
+        "22.relay1": "close"
       },
       "commands": [
         {
-          "name": "2.1.setRelay1",
+          "name": "22.1.setRelay1",
           "params": [
             "open"
           ]

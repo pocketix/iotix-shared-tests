@@ -7,7 +7,7 @@
         "condition": "9.temperature > 20 && 8.humidity < 40",
         "block": [
           {
-            "name": "2.1.setRelay1",
+            "name": "22.1.setRelay1",
             "params": [
               "close"
             ]
@@ -20,8 +20,8 @@
     {
       "name": "A condition reads a device parameter the host does not know; every unresolved reference is named",
       "values": {
-        "1.percentage_full": 60,
-        "2.relay1": "open"
+        "21.lvl_measurement_percentage_full": 60,
+        "22.relay1": "open"
       },
       "error": {
         "phase": "load",

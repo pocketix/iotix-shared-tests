@@ -8,10 +8,10 @@
         "block": [
           {
             "name": "if",
-            "condition": "1.percentage_full > 50",
+            "condition": "21.lvl_measurement_percentage_full > 50",
             "block": [
               {
-                "name": "2.1.setRelay1",
+                "name": "22.1.setRelay1",
                 "params": [
                   "close"
                 ]
@@ -23,7 +23,7 @@
             "condition": "",
             "block": [
               {
-                "name": "2.1.setRelay1",
+                "name": "22.1.setRelay1",
                 "params": [
                   "open"
                 ]
@@ -35,7 +35,7 @@
             "condition": "",
             "block": [
               {
-                "name": "2.1.setRelay1",
+                "name": "22.1.setRelay1",
                 "params": [
                   "open"
                 ]
@@ -50,8 +50,8 @@
     {
       "name": "A Fork with two Else branches",
       "values": {
-        "1.percentage_full": 60,
-        "2.relay1": "open"
+        "21.lvl_measurement_percentage_full": 60,
+        "22.relay1": "open"
       },
       "error": {
         "phase": "parse",

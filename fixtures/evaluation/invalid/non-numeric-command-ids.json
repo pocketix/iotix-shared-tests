@@ -14,8 +14,8 @@
     {
       "name": "A command whose device and command ids are not numbers",
       "values": {
-        "1.percentage_full": 60,
-        "2.relay1": "open"
+        "21.lvl_measurement_percentage_full": 60,
+        "22.relay1": "open"
       },
       "error": {
         "phase": "parse",
