@@ -55,7 +55,9 @@ Sharing the fixtures and the assertion logic means both suites exercise
   it back unchanged, so one file pins editor output to interpreter output.
   `index.js` (typed by `index.d.ts`) lists them for the editors' specs,
   which cannot read a directory; iotix-node fails if a file is missing
-  there. `retention.json` is the paper's Figure 4, `irrigation.json` uses every
+  there. `retention.json` is the paper's Figure 4, `retention-hysteresis.json`
+  the same program with a 40/60 band instead of one 50 % threshold,
+  `irrigation.json` uses every
   statement the interpreter supports, and `invalid/` holds one program per
   rejection (malformed expression, unsupported syntax or function,
   unresolved reference, malformed command or write, unknown statement, two

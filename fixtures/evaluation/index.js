@@ -5,6 +5,7 @@
 import language from "./language.json";
 import irrigation from "./irrigation.json";
 import retention from "./retention.json";
+import retentionHysteresis from "./retention-hysteresis.json";
 import capabilityRemoved from "./invalid/capability-removed.json";
 import commandWithChildren from "./invalid/command-with-children.json";
 import divisionByZero from "./invalid/division-by-zero.json";
@@ -35,6 +36,7 @@ export { language };
 export const fixtures = {
   "irrigation.json": irrigation,
   "retention.json": retention,
+  "retention-hysteresis.json": retentionHysteresis,
   "invalid/capability-removed.json": capabilityRemoved,
   "invalid/command-with-children.json": commandWithChildren,
   "invalid/division-by-zero.json": divisionByZero,
