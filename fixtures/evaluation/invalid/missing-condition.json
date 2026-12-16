@@ -1,0 +1,33 @@
+{
+  "description": "An If without a condition, which the interpreter would otherwise run as an Else",
+  "language": "language.json",
+  "program": {
+    "block": [
+      {
+        "name": "if",
+        "condition": "",
+        "block": [
+          {
+            "name": "22.1.setRelay1",
+            "params": [
+              "close"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "An If without a condition, which the interpreter would otherwise run as an Else",
+      "values": {
+        "21.lvl_measurement_percentage_full": 72,
+        "22.relay1": "open"
+      },
+      "error": {
+        "phase": "validate",
+        "message": "block[0].condition \"if\": [condition] needs a condition"
+      }
+    }
+  ]
+}

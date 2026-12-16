@@ -1,0 +1,32 @@
+{
+  "description": "Division by zero in a condition",
+  "program": {
+    "block": [
+      {
+        "name": "if",
+        "condition": "21.lvl_measurement_percentage_full / 0 > 1",
+        "block": [
+          {
+            "name": "22.1.setRelay1",
+            "params": [
+              "close"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "Division by zero in a condition",
+      "values": {
+        "21.lvl_measurement_percentage_full": 60,
+        "22.relay1": "open"
+      },
+      "error": {
+        "phase": "evaluate",
+        "message": "Division by zero"
+      }
+    }
+  ]
+}

@@ -33,6 +33,11 @@ export const common = {
   addStatementSuggestionItem: ".p-autocomplete-item",
   menuToggleTextButton: ".menu-right .toggle-desktop",
   menuUndoButton: "button:has(.pi-undo)",
+  // Enabled only with settings.common.manualSync: "Save visual" (menu left)
+  // emits the visual editor's program, "Save text" (menu right) the text
+  // editor's.
+  menuSaveVisualButton: ".menu-left button:has(.pi-save)",
+  menuSaveTextButton: ".menu-right button:has(.pi-save)",
 };
 
 // Cosmetic class-name divergences between the two implementations

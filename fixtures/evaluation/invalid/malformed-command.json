@@ -1,0 +1,26 @@
+{
+  "description": "A command whose name is not deviceId.commandId.commandValue",
+  "program": {
+    "block": [
+      {
+        "name": "setRelay1",
+        "params": [
+          "close"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "A command whose name is not deviceId.commandId.commandValue",
+      "values": {
+        "21.lvl_measurement_percentage_full": 60,
+        "22.relay1": "open"
+      },
+      "error": {
+        "phase": "parse",
+        "message": "Malformed command name \"setRelay1\""
+      }
+    }
+  ]
+}

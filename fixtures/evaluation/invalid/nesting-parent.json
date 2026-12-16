@@ -1,0 +1,51 @@
+{
+  "description": "A While directly inside a Fork, which the metamodel forbids (avoidParents)",
+  "language": "language.json",
+  "program": {
+    "block": [
+      {
+        "name": "fork",
+        "condition": "",
+        "block": [
+          {
+            "name": "if",
+            "condition": "21.lvl_measurement_percentage_full > 50",
+            "block": [
+              {
+                "name": "22.1.setRelay1",
+                "params": [
+                  "close"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "while",
+            "condition": "23.cycles < 3",
+            "block": [
+              {
+                "name": "23.1.setValve",
+                "params": [
+                  "pulse"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "A While directly inside a Fork, which the metamodel forbids (avoidParents)",
+      "values": {
+        "21.lvl_measurement_percentage_full": 72,
+        "22.relay1": "open"
+      },
+      "error": {
+        "phase": "validate",
+        "message": "block[0].block[1] \"while\": [parent] must not be inside \"fork\""
+      }
+    }
+  ]
+}

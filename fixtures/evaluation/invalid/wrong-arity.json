@@ -1,0 +1,34 @@
+{
+  "description": "A command with more parameters than it takes",
+  "language": "language.json",
+  "program": {
+    "block": [
+      {
+        "name": "if",
+        "condition": "21.lvl_measurement_percentage_full > 50",
+        "block": [
+          {
+            "name": "22.1.setRelay1",
+            "params": [
+              "close",
+              "open"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "A command with more parameters than it takes",
+      "values": {
+        "21.lvl_measurement_percentage_full": 72,
+        "22.relay1": "open"
+      },
+      "error": {
+        "phase": "validate",
+        "message": "block[0].block[0] \"22.1.setRelay1\": [arity] takes 1 parameter(s) (state), got 2"
+      }
+    }
+  ]
+}

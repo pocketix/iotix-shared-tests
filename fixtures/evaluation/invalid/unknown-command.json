@@ -1,0 +1,33 @@
+{
+  "description": "A command the device does not have",
+  "language": "language.json",
+  "program": {
+    "block": [
+      {
+        "name": "if",
+        "condition": "21.lvl_measurement_percentage_full > 50",
+        "block": [
+          {
+            "name": "22.9.selfDestruct",
+            "params": [
+              "now"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "A command the device does not have",
+      "values": {
+        "21.lvl_measurement_percentage_full": 72,
+        "22.relay1": "open"
+      },
+      "error": {
+        "phase": "validate",
+        "message": "block[0].block[0] \"22.9.selfDestruct\": [unknown-command] device 22 has no such command"
+      }
+    }
+  ]
+}

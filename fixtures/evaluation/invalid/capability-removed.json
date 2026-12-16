@@ -1,0 +1,80 @@
+{
+  "description": "The paper's retention program, valid until a device update removes command 1 (setRelay1) from device 22. The host passes the updated language on the next run, so the saved program is rejected before anything is loaded or sent.",
+  "language": "language.json",
+  "program": {
+    "block": [
+      {
+        "name": "fork",
+        "condition": "",
+        "block": [
+          {
+            "name": "if",
+            "condition": "21.lvl_measurement_percentage_full > 50",
+            "block": [
+              {
+                "name": "if",
+                "condition": "22.relay1 === 'open'",
+                "block": [
+                  {
+                    "name": "22.1.setRelay1",
+                    "params": [
+                      "close"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "else",
+            "condition": "",
+            "block": [
+              {
+                "name": "if",
+                "condition": "22.relay1 === 'close'",
+                "block": [
+                  {
+                    "name": "22.1.setRelay1",
+                    "params": [
+                      "open"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "before the update: the program runs",
+      "values": {
+        "21.lvl_measurement_percentage_full": 72,
+        "22.relay1": "open"
+      },
+      "commands": [
+        {
+          "name": "22.1.setRelay1",
+          "params": [
+            "close"
+          ]
+        }
+      ],
+      "writes": {}
+    },
+    {
+      "name": "after the update: the same program is rejected",
+      "language": "language-after-update.json",
+      "values": {
+        "21.lvl_measurement_percentage_full": 72,
+        "22.relay1": "open"
+      },
+      "error": {
+        "phase": "validate",
+        "message": "block[0].block[0].block[0] \"22.1.setRelay1\": [unknown-command] device 22 has no such command"
+      }
+    }
+  ]
+}

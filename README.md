@@ -42,6 +42,38 @@ Sharing the fixtures and the assertion logic means both suites exercise
   trackBy bug precondition), `write` (a `write` statement — a `cmd` with
   `structure` params `[reference, value]`, the shape iotix-node evaluates
   as a parameter write).
+- `fixtures/evaluation/` — programs with their expected interpreter output,
+  shared with [iotix-node](https://github.com/pocketix/iotix-node), which
+  also vendors this repo as a submodule. Each file is
+  `{description, program, cases}`. `program` is in the form both editors
+  save it, after the host has replaced names with ids (`21.lvl_measurement_percentage_full`,
+  commands `deviceId.commandId.commandValue`). Each case gives the input
+  parameter `values` and either the expected `commands` and `writes`
+  (parameter changes) or the expected `error` (`phase` and a `message`
+  substring of iotix-node's `ProgramRunnerError`). iotix-node runs every
+  case; the editors load every program with `language.json` and must save
+  it back unchanged, so one file pins editor output to interpreter output.
+  `index.js` (typed by `index.d.ts`) lists them for the editors' specs,
+  which cannot read a directory; iotix-node fails if a file is missing
+  there. `retention.json` is the paper's Figure 4, `retention-hysteresis.json`
+  the same program with a 40/60 band instead of one 50 % threshold,
+  `irrigation.json` uses every
+  statement the interpreter supports, and `invalid/` holds one program per
+  rejection (malformed expression, unsupported syntax or function,
+  unresolved reference, malformed command or write, unknown statement, two
+  Else branches, empty block, non-numeric arithmetic, division by zero,
+  runaway While; and, from validation against the language, unknown command,
+  device or parameter, wrong arity, wrong argument or Write value type,
+  forbidden parent, forbidden position, a command with children, a missing
+  condition, and a command removed by a device update).
+  A fixture with a `language` field (a file in this folder) is validated
+  against that language before it runs, the way a host passes iotix-node
+  its current language; a case may name another one, as
+  `invalid/capability-removed.json` does with `language-after-update.json`
+  (`language.json` without device 22's command 1). Fixtures without one run
+  unvalidated. `language.json` types the device parameters (`type` on each
+  variable, which the editors ignore) and declares each command's
+  parameters as a `structure`, so the parameter count and types are checked.
 - `scenarios/selectors.js` — CSS selectors for the shared `.accordion`
   statement shell. The base shell (`Statement.tsx` / `iotix-vp-statement`)
   uses **identical class names** on both platforms — verified by reading
@@ -125,6 +157,9 @@ Component Testing (`sharedScenarios.js`):
 - Editing a structure-type param propagates out through onProgramChange.
 - Mobile-responsive default: visual editor pane shown, text editor pane
   hidden.
+- Every evaluation fixture (`fixtures/evaluation/`) renders all its
+  statements and comes back unchanged from the text pane, "Save visual"
+  and "Save text" (`roundTripsProgramUnchanged`).
 
 E2E (`sharedE2EScenarios.js`), against each demo's real dev server:
 - Adding a statement via the visual editor produces the expected JSON in

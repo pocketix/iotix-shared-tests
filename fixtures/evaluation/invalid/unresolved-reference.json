@@ -1,0 +1,32 @@
+{
+  "description": "A condition reads a device parameter the host does not know; every unresolved reference is named",
+  "program": {
+    "block": [
+      {
+        "name": "if",
+        "condition": "9.temperature > 20 && 8.humidity < 40",
+        "block": [
+          {
+            "name": "22.1.setRelay1",
+            "params": [
+              "close"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "A condition reads a device parameter the host does not know; every unresolved reference is named",
+      "values": {
+        "21.lvl_measurement_percentage_full": 60,
+        "22.relay1": "open"
+      },
+      "error": {
+        "phase": "load",
+        "message": "Could not resolve reference target(s): 9.temperature, 8.humidity"
+      }
+    }
+  ]
+}

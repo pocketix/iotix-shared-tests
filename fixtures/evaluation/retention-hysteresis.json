@@ -1,0 +1,138 @@
+{
+  "description": "retention.json with hysteresis: the pump starts (relay 1 closed) when the tank is above 60 % and stops (relay 1 open) when it is below 40 %; between 40 and 60 inclusive no command is sent, so the relay keeps its state. The program has no variables of its own: relay 1's state parameter (22.relay1) is the memory of which side of the band the tank last crossed. Same devices as retention.json.",
+  "language": "language.json",
+  "program": {
+    "block": [
+      {
+        "name": "fork",
+        "condition": "",
+        "block": [
+          {
+            "name": "if",
+            "condition": "21.lvl_measurement_percentage_full > 60",
+            "block": [
+              {
+                "name": "if",
+                "condition": "22.relay1 === 'open'",
+                "block": [
+                  {
+                    "name": "22.1.setRelay1",
+                    "params": [
+                      "close"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "elseif",
+            "condition": "21.lvl_measurement_percentage_full < 40",
+            "block": [
+              {
+                "name": "if",
+                "condition": "22.relay1 === 'close'",
+                "block": [
+                  {
+                    "name": "22.1.setRelay1",
+                    "params": [
+                      "open"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "tank above 60, pump off: switch it on",
+      "values": {
+        "21.lvl_measurement_percentage_full": 72,
+        "22.relay1": "open"
+      },
+      "commands": [
+        {
+          "name": "22.1.setRelay1",
+          "params": [
+            "close"
+          ]
+        }
+      ],
+      "writes": {}
+    },
+    {
+      "name": "tank above 60, pump already on: nothing",
+      "values": {
+        "21.lvl_measurement_percentage_full": 72,
+        "22.relay1": "close"
+      },
+      "commands": [],
+      "writes": {}
+    },
+    {
+      "name": "tank below 40, pump on: switch it off",
+      "values": {
+        "21.lvl_measurement_percentage_full": 30,
+        "22.relay1": "close"
+      },
+      "commands": [
+        {
+          "name": "22.1.setRelay1",
+          "params": [
+            "open"
+          ]
+        }
+      ],
+      "writes": {}
+    },
+    {
+      "name": "tank below 40, pump already off: nothing",
+      "values": {
+        "21.lvl_measurement_percentage_full": 30,
+        "22.relay1": "open"
+      },
+      "commands": [],
+      "writes": {}
+    },
+    {
+      "name": "tank between 40 and 60, pump off: stays off",
+      "values": {
+        "21.lvl_measurement_percentage_full": 50,
+        "22.relay1": "open"
+      },
+      "commands": [],
+      "writes": {}
+    },
+    {
+      "name": "tank between 40 and 60, pump on: stays on",
+      "values": {
+        "21.lvl_measurement_percentage_full": 50,
+        "22.relay1": "close"
+      },
+      "commands": [],
+      "writes": {}
+    },
+    {
+      "name": "exactly 60 is in the band: pump stays off",
+      "values": {
+        "21.lvl_measurement_percentage_full": 60,
+        "22.relay1": "open"
+      },
+      "commands": [],
+      "writes": {}
+    },
+    {
+      "name": "exactly 40 is in the band: pump stays on",
+      "values": {
+        "21.lvl_measurement_percentage_full": 40,
+        "22.relay1": "close"
+      },
+      "commands": [],
+      "writes": {}
+    }
+  ]
+}

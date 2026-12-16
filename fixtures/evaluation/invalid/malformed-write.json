@@ -1,0 +1,26 @@
+{
+  "description": "A write without a value",
+  "program": {
+    "block": [
+      {
+        "name": "write",
+        "params": [
+          "23.cycles"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "A write without a value",
+      "values": {
+        "21.lvl_measurement_percentage_full": 60,
+        "22.relay1": "open"
+      },
+      "error": {
+        "phase": "parse",
+        "message": "Malformed write"
+      }
+    }
+  ]
+}

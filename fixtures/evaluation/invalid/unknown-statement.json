@@ -1,0 +1,25 @@
+{
+  "description": "A statement the interpreter does not know (no params, so not a command either)",
+  "program": {
+    "block": [
+      {
+        "name": "notify",
+        "condition": "",
+        "block": []
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "A statement the interpreter does not know (no params, so not a command either)",
+      "values": {
+        "21.lvl_measurement_percentage_full": 60,
+        "22.relay1": "open"
+      },
+      "error": {
+        "phase": "parse",
+        "message": "No fitting commendable"
+      }
+    }
+  ]
+}
